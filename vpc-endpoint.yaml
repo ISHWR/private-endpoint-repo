@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Create VPC Interface Endpoint
+
+Parameters:
+  VpcId:
+    Type: String
+  SubnetIds:
+    Type: List<String>
+  SecurityGroupIds:
+    Type: List<String>
+
+Resources:
+  MyVPCEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcId: !Ref VpcId
+      ServiceName: com.amazonaws.${AWS::Region}.ec2
+      VpcEndpointType: Interface
+      SubnetIds: !Ref SubnetIds
+      SecurityGroupIds: !Ref SecurityGroupIds
+      PrivateDnsEnabled: true
